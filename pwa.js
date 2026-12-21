@@ -7,6 +7,8 @@
 
   const panel = document.getElementById("pwaInstallPanel");
   const button = document.getElementById("pwaInstallButton");
+  const mobileButton = document.getElementById("pwaInstallMobile");
+  const buttons = [button, mobileButton].filter(Boolean);
   const help = document.getElementById("pwaHelp");
   const steps = document.getElementById("pwaHelpSteps");
   const mobile = matchMedia("(max-width: 720px)");
@@ -17,10 +19,9 @@
   let installedThisSession = false;
 
   function refresh() {
-    if (!panel) return;
     const installed = installedThisSession || standalone.matches || navigator.standalone === true;
-    panel.hidden = installed || (!mobile.matches && !deferredPrompt);
-    if (button) button.textContent = "앱 설치";
+    if (panel) panel.hidden = installed || mobile.matches || !deferredPrompt;
+    if (mobileButton) mobileButton.hidden = installed || !mobile.matches;
   }
 
   window.addEventListener("beforeinstallprompt", event => {
@@ -53,14 +54,14 @@
     if (!help.open) help.showModal();
   }
 
-  if (button) button.addEventListener("click", async () => {
+  async function install() {
     if (!deferredPrompt) {
       showHelp();
       return;
     }
     const prompt = deferredPrompt;
     deferredPrompt = null;
-    button.disabled = true;
+    buttons.forEach(item => { item.disabled = true; });
     try {
       await prompt.prompt();
       const result = await prompt.userChoice;
@@ -68,10 +69,11 @@
     } catch (error) {
       showHelp();
     } finally {
-      button.disabled = false;
+      buttons.forEach(item => { item.disabled = false; });
       refresh();
     }
-  });
+  }
+  buttons.forEach(item => item.addEventListener("click", install));
 
   for (const id of ["pwaHelpClose", "pwaHelpDone"]) {
     const el = document.getElementById(id);

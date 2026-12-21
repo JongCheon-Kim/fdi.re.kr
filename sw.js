@@ -1,8 +1,8 @@
-/* FDI offline shell, version 0.4.1. Scope stays inside the current deployment. */
+/* FDI offline shell, version 0.4.2. Scope stays inside the current deployment. */
 "use strict";
 const ROOT = new URL(self.registration.scope);
 const PREFIX = "fdi-pwa:" + ROOT.href + ":";
-const CACHE_NAME = PREFIX + "0.4.1";
+const CACHE_NAME = PREFIX + "0.4.2";
 const FILES = [
   "index.html",
   "style.css",
