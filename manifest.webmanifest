@@ -1,0 +1,19 @@
+{
+  "id": "./",
+  "name": "수산어촌미래연구원",
+  "short_name": "FDI",
+  "description": "미래를 여는 연구, 꿈을 이루는 연구",
+  "lang": "ko-KR",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f6f6",
+  "theme_color": "#362371",
+  "prefer_related_applications": false,
+  "icons": [
+    {"src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
