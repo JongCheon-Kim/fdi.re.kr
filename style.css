@@ -347,34 +347,19 @@ html.splash-active{overflow:hidden}
  .header .official-brand .official-lockup{width:auto;height:calc(var(--header) - 16px);max-width:430px;max-height:none}
 }
 
-/* v0.4.1 — optional mobile/PWA installation; standalone windows hide the invitation. */
-.pwa-install[hidden]{display:none!important}
-.pwa-install{margin:0 auto 22px}
-.pwa-install-body{display:flex;align-items:center;gap:13px;background:#f5f8fb;border:1px solid #dbe6eb;border-radius:10px;padding:13px 16px}
-.pwa-install-body>img{width:52px;height:52px;border-radius:13px;object-fit:cover;flex:none}
-.pwa-install-copy{display:flex;flex:1;min-width:0;flex-direction:column;gap:1px}
-.pwa-install-copy strong{font-size:16px;font-weight:850;color:#362371}
-.pwa-install-copy span{font-size:13px;line-height:1.4;color:#536978}
-.pwa-install-button{flex:none;min-height:44px;background:#362371;color:#fff;padding:9px 16px;border:1px solid #362371;border-radius:7px;font-size:14px;font-weight:750;white-space:nowrap}
-.pwa-install-button:hover{background:#241a56}.pwa-install-button:disabled{opacity:.65}
+/* v0.4.3 — one consistent round install button in the PC and mobile header. */
+.pwa-install-button:not([hidden]){display:flex;flex:0 0 48px;width:48px;height:48px;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px;border:1px solid #362371;border-radius:50%;color:#fff;background:#362371;box-shadow:0 2px 7px #36237124;line-height:1;white-space:nowrap;font-weight:750}
+.pwa-install-button svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pwa-install-button span{font-size:10px;letter-spacing:-.25px}
+.pwa-install-button:hover{background:#241a56}
+.pwa-install-button:disabled{opacity:.65}
 .pwa-help{max-width:400px}.pwa-help ol{padding-left:23px;margin:15px 0 23px;line-height:1.75}.pwa-help li{padding:3px 0}.pwa-help>.primary{width:100%;background:#362371;border-color:#362371;justify-content:center}
-@media(max-width:380px){.pwa-install-body{gap:9px;padding:11px}.pwa-install-body>img{width:44px;height:44px}.pwa-install-copy span{font-size:12px}.pwa-install-button{font-size:13px;padding:8px 11px}}
-
-
-/* v0.4.2 — visible, fixed-in-header mobile install action; desktop invitation unchanged. */
-.pwa-install-mobile{display:none}
 @media(max-width:720px){
- .pwa-install{display:none!important}
- .pwa-install-mobile:not([hidden]){display:flex;flex:0 0 48px;width:48px;height:48px;flex-direction:column;align-items:center;justify-content:center;gap:1px;padding:4px 1px;border:1px solid #362371;border-radius:50%;color:#fff;background:#362371;box-shadow:0 2px 7px #36237124;line-height:1;white-space:nowrap;font-weight:750}
- .pwa-install-mobile svg{display:block;width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
- .pwa-install-mobile span{font-size:10px;letter-spacing:-.25px}
- .pwa-install-mobile:hover{background:#241a56}
- .pwa-install-mobile:disabled{opacity:.65}
  .header-actions{gap:2px}
  .header .official-brand{max-width:none}
 }
 @media(max-width:380px){
- .pwa-install-mobile:not([hidden]){flex-basis:44px;width:44px;height:44px}
- .pwa-install-mobile svg{width:17px;height:17px}
- .pwa-install-mobile span{font-size:9px}
+ .pwa-install-button:not([hidden]){flex-basis:44px;width:44px;height:44px}
+ .pwa-install-button svg{width:17px;height:17px}
+ .pwa-install-button span{font-size:9px}
 }
